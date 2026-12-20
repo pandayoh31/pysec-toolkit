@@ -1,0 +1,13 @@
+RAPPORT D'INCIDENT - CERT interne - 18/12/2026
+
+Le 17/12, un email de phishing a été reçu par compta@exemple-pme.fr depuis
+l'adresse facturation@secure-paiement-update.com. Le lien pointait vers
+https://secure-paiement-update.com/login.php?id=4471 puis redirigeait vers
+http://185.220.101.47/payload/stage2.bin (fichier téléchargé).
+
+Hash du fichier (SHA256) : 9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08
+Hash MD5 associé : 5d41402abc4b2a76b9719d911017c592
+
+Le poste 192.168.10.54 a ensuite contacté 185.220.101.47 et 45.133.1.200 sur le port 443.
+Valeurs à ignorer car invalides : 999.10.10.10 et 256.1.1.1.
+Contact SOC : soc@exemple-pme.fr
