@@ -161,8 +161,22 @@ if r is not None:             # on teste None avec `is`
 ## Mini-exercices d'échauffement
 
 1. À partir de `"GET /a 200|POST /b 403|GET /c 403"`, découpe sur `|`, puis compte les codes HTTP.
+ligne = "GET /a 200|POST /b 403|GET /c 403"
+requetes = ligne.split("|")
+codes = [int(requete.split()[-1]) for requete in requetes]
+compte = {}
+for element in codes:
+    compte[element] = compte.get(element, 0) + 1
+print(compte)
+
 2. Trie `{"a": 3, "b": 7, "c": 3}` par valeur décroissante puis clé.
+dictionnaire = {"a": 3, "b": 7, "c": 3}
+classement = sorted(dictionnaire.items(), key=lambda t:(-t[1], t[0]))
+print(classement)
 3. Donne la liste des clés dont la valeur est ≥ 3.
+dictionnaire = {"a": 3, "b": 7, "c": 3}
+frequents = [m for m, n in dictionnaire.items() if n >= 3]
+print(frequents)
 
 ## Lien cyber
 

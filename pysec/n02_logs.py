@@ -19,30 +19,55 @@ def parse_line(line: str) -> dict | None:
     - autre ligne         -> None
     - "invalid user admin" -> user = "admin"
     """
-    # TODO 1 : décide du status avec `in`, sinon return None
-    # TODO 2 : mots = line.split()
-    # TODO 3 : l'utilisateur est le mot après "for" (mots.index("for") + 1)
-    #          ... sauf si ce mot vaut "invalid" : alors c'est le mot après "user"
-    # TODO 4 : l'IP est le mot après "from"
-    raise NotImplementedError
+    if "Failed password" in line:
+        status = "failed"
+    elif "Accepted password" in line:
+        status = "accepted"
+    else:
+        return None
+    
+    mots = line.split() 
+    pos = mots.index("from") 
+    user = mots[pos - 1] 
+    ip = mots[pos + 1] 
+    parse = {"status": status, "user": user, "ip": ip}
+    return parse
 
 
 def count_failures(lines: list[str]) -> dict[str, int]:
     """Compte les échecs de connexion par IP. Ex : {"203.0.113.66": 23, ...}"""
-    # TODO : dict vide, boucle, parse_line, dict.get(ip, 0) + 1
-    raise NotImplementedError
+    ip_counts = {}
+    for line in lines:
+        event = parse_line(line)
+        if event is None:
+            continue
+        if event["status"] == "failed":
+            ip = event["ip"]
+            ip_counts[ip] = ip_counts.get(ip, 0) + 1
+
+    return ip_counts
+
 
 
 def detect_bruteforce(lines: list[str], threshold: int = 5) -> list[str]:
     """Liste TRIÉE des IP ayant au moins `threshold` échecs."""
-    # TODO : réutilise count_failures, .items(), sorted()
-    raise NotImplementedError
+    ip_counts = count_failures(lines)
+    bruteforce_ips = [ip for ip, count in ip_counts.items() if count >= threshold]
+    return sorted(bruteforce_ips)
 
+    
 
 def top_users(lines: list[str], n: int = 3) -> list[tuple[str, int]]:
     """Les n comptes les plus ciblés par des échecs : [("root", 29), ...]
 
     Tri : nombre décroissant, puis nom alphabétique en cas d'égalité.
     """
-    # TODO : sorted(..., key=lambda kv: (-kv[1], kv[0])) puis slicing [:n]
-    raise NotImplementedError
+    user_counts = {}
+    for line in lines:
+        event = parse_line(line)
+        if event is None:
+            continue
+        if event["status"] == "failed":
+            user = event["user"]
+            user_counts[user] = user_counts.get(user, 0) + 1
+    return sorted(user_counts.items(), key=lambda kv: (-kv[1], kv[0]))[:n]
